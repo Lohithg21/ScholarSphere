@@ -1,0 +1,392 @@
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+background:#f4f6f9;
+font-size:17px;
+color:#333;
+line-height:1.6;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:rgb(221, 237, 243);
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+nav h2{
+color:#2b6df3;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+align-items: center;
+}
+
+nav ul li{
+display: flex;
+align-items: center;
+margin-left:30px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#2b6df3;
+}
+
+.hero{
+    padding:0;
+    background:linear-gradient(180deg,#f4f6f9,#e8edf5);
+}
+
+.hero-container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    position:relative; 
+    min-height:400px;
+    padding:0;
+    width:100%;
+    max-width:none;
+    background-image: url(https://imgs.search.brave.com/KtaEFQLgPLNkEPvlz0YWf6JKqrOEFgkvJLwz6Z-B1wY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA2LzM0LzE0LzI3/LzM2MF9GXzYzNDE0/MjcwMl9rcnBWeml0/SGF0TEFMRXp6d041/VFhCSkdyOEplT3Ix/Qy5qcGc);
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 0;
+}
+
+.hero-text{
+    flex:1;
+    text-align:left;
+    position:relative;
+    z-index:1;
+}
+
+.hero-text h1{
+font-size:48px;
+color:#2b6df3;
+margin-bottom:20px;
+margin-left: 50px;
+}
+
+.hero-text p{
+margin-bottom:25px;
+color:white;
+max-width:500px;
+margin-left: 50px;
+font-size: large;
+}
+
+.hero-text button{
+margin: 10px 50px;
+padding:14px 28px;
+border:none;
+background:#2b6df3;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+font-size: large;
+font-weight: bold;
+transition:0.5s;
+}
+
+.hero-text button:hover{
+background: white;
+color: #2b6df3;
+border: #2b6df3 solid 1px;
+transition: background-color 1s , color 1s, border 1s;
+}
+
+
+/* RIGHT SIDE HERO */
+
+.hero-right{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    position:relative;
+    z-index:1;
+}
+
+.hero-image img{
+width:420px;
+margin-bottom:25px;
+}
+
+
+/* COLLEGE CAROUSEL */
+
+.college-carousel{
+width:420px;
+overflow:hidden;
+border-radius:10px;
+box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+
+.carousel-track{
+    display:flex;
+    animation: slide 30s forwards ease-in-out;
+}
+
+.carousel-track img{
+width:420px;
+height:220px;
+object-fit:cover;
+}
+
+
+/* CAROUSEL ANIMATION */
+
+@keyframes slide{
+    0%   { transform: translateX(0); }
+    80%  { transform: translateX(-400px); }
+    100% { transform: translateX(-400px); }
+}
+
+
+/* GENERAL SECTIONS */
+
+section{
+padding:80px;
+text-align:center;
+}
+
+section h2{
+margin-bottom:50px;
+color:#2b6df3;
+font-size:32px;
+}
+
+
+/* FEATURE CARDS */
+
+.feature-container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.feature{
+background:white;
+padding:30px;
+width:260px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.feature:hover{
+transform:translateY(-5px);
+transform:translateY(-5px);
+box-shadow: #555 0px 8px 20px;
+}
+
+.feature h3{
+color:#2b6df3;
+margin-bottom:10px;
+}
+
+
+/* COLLEGE CARDS */
+
+.college-container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.college{
+background:white;
+padding:20px;
+width:240px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.college:hover{
+transform:translateY(-5px);
+transform:translateY(-5px);
+box-shadow: #555 0px 8px 20px;
+}
+
+.college img{
+width:100%;
+border-radius:8px;
+margin-bottom:12px;
+}
+
+.college h3{
+color:#2b6df3;
+}
+
+
+/* EVENT CARDS */
+
+.event-container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.event{
+background:white;
+padding:20px;
+width:240px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.event:hover{
+transform:translateY(-5px);
+box-shadow: #555 0px 8px 20px;
+}
+
+.event img{
+width:100%;
+border-radius:8px;
+margin-bottom:12px;
+}
+
+.event h3{
+color:#2b6df3;
+}
+
+
+/* FOOTER */
+
+footer{
+background:#1c1c1c;
+color:white;
+text-align:center;
+padding:40px;
+margin-top:40px;
+}
+
+/* login page */
+.login-section {
+  padding: 80px 0;
+}
+.login-section .container {
+  max-width: 400px;
+  margin: 0 auto;
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 20px 20px rgba(0,0,0,0.1);
+}
+.login-section h2 {
+  white-space: prewrap;
+  margin-bottom: 30px;
+  color: #2b6df3;
+}
+
+.login-section .form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+.login-section .form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #555;
+}
+.login-section .form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.login-section .btn.primary {
+  background: #2b6df3;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.login-section .btn.primary:hover {
+  background: #1e54c9;
+}
+
+.login-section footer p{
+margin:6px 0;
+}
+
+.signup-section {
+  padding: 80px 0;
+}
+.signup-section .container {
+  height: 400px;
+  max-width: 400px;
+  margin: 0 auto;
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 20px 20px rgba(0,0,0,0.1);
+}
+.signup-section h2 {
+  white-space: prewrap;
+  margin-bottom: 30px;
+  color: #2b6df3;
+}
+
+.signup-section .form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+.signup-section .form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #555;
+}
+.signup-section .form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.signup-section .btn.primary {
+  background: #2b6df3;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.signup-section .btn.primary:hover {
+  background: #1e54c9;
+}
+
+.signup-section footer p{
+margin:6px 0;
+}
+

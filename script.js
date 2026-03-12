@@ -1,16 +1,31 @@
 function showAlert(message, type = 'info') {
-    const bsType = type === 'error' ? 'danger' : type === 'info' ? 'success' : type;
-    const container = document.getElementById('alertContainer');
-    if (!container) {
+    // fallback to native alert if Bootstrap isn't available
+    if (typeof bootstrap === 'undefined') {
         alert(message);
         return;
     }
-    container.innerHTML = `
-        <div class="alert alert-${bsType} alert-dismissible fade show" role="alert">
-            ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    const bsType = type === 'error' ? 'danger' : type === 'info' ? 'success' : type;
+    const toastContainer = document.getElementById('toastContainer');
+    if (!toastContainer) {
+        alert(message);
+        return;
+    }
+    // create toast element
+    const toastId = `toast${Date.now()}`;
+    const toastHtml = `
+        <div id="${toastId}" class="toast align-items-center text-bg-${bsType} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+          <div class="d-flex">
+            <div class="toast-body">
+              ${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
         </div>
     `;
+    toastContainer.insertAdjacentHTML('beforeend', toastHtml);
+    const toastEl = document.getElementById(toastId);
+    const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+    toast.show();
 }
 
 const exploreBtn = document.getElementById('exploreBtn');
@@ -80,5 +95,20 @@ if (signupForm) {
         }
         showAlert('Account created for ' + user, 'info');
         setTimeout(() => window.location.href = 'login.html', 2000);
+    });
+}
+
+const footerForm = document.getElementById('footerContactForm');
+if (footerForm) {
+    footerForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const emailInput = footerForm.querySelector('input[type="email"]');
+        const email = emailInput.value.trim();
+        if (!email) {
+            showAlert('Please enter your email.', 'error');
+            return;
+        }
+        showAlert('Thanks for subscribing! We will contact you at ' + email, 'info');
+        footerForm.reset();
     });
 }

@@ -9,6 +9,8 @@
 </head>
 
 <body>
+<!-- toast container for popup notifications -->
+<div id="toastContainer" class="position-fixed top-0 end-0 p-3" style="z-index:1080;"></div>
 
 <nav>
 <h2>ScholarSphere</h2>
@@ -140,12 +142,26 @@
 
 
 
-<footer>
-
-<p>2026 ScholarSphere Platform</p>
-
-<p>Connecting Students and Colleges Worldwide</p>
-
+<footer class="bg-dark text-light py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+        <p class="mb-1">&copy; 2026 ScholarSphere Platform</p>
+        <p class="mb-1">Connecting Students and Colleges Worldwide</p>
+      </div>
+      <div class="col-md-6">
+        <!-- alert will appear here when subscription is submitted -->
+        <div id="alertContainer"></div>
+        <form id="footerContactForm" class="d-flex justify-content-center justify-content-md-end">
+          <input type="email" class="form-control me-2" placeholder="Your email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <small>Or email us at <a href="mailto:contact@scholarsphere.edu" class="text-light">contact@scholarsphere.edu</a></small>
+    </div>
+  </div>
 </footer>
 
 <script src="script.js"></script>
